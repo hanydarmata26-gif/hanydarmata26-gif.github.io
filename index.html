@@ -1,22 +1,367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Hani Darmata'syah Zain — Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+            perspective: 1200px; /* Kunci utama efek 3D */
+        }
+
+        /* Ambient 3D Floating Orbs di Background */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+            top: -80px;
+            left: -60px;
+        }
+
+        .orb-2 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.25), transparent 70%);
+            bottom: -100px;
+            right: -60px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 25px) scale(1.1); }
+        }
+
+        /* 3D Card Container */
+        .card-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+
+        .profile-card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 36px 28px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        /* Cahaya pantulan dinamis saat kursor bergerak */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.12) 0%,
+                transparent 60%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Lapisan elemen yang melayang keluar (Z-axis) */
+        .layer-pop {
+            transform: translateZ(35px);
+        }
+
+        .layer-pop-high {
+            transform: translateZ(55px);
+        }
+
+        /* Header & Status Badge */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .campus-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent-1);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #f472b6;
+            background: rgba(244, 114, 182, 0.12);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f472b6;
+            box-shadow: 0 0 8px #f472b6;
+        }
+
+        /* Foto Profil dengan Bingkai 3D */
+        .avatar-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 124px;
+            height: 156px;
+            border-radius: 22px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            box-shadow: 0 18px 35px -8px var(--accent-glow);
+            margin-bottom: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-frame:hover {
+            transform: scale(1.04) translateZ(65px);
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            background-color: #1e293b;
+        }
+
+        .name {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Grid Info Ringkas (Bento Style) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 14px 16px;
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .info-box:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .info-box.full {
+            grid-column: span 2;
+        }
+
+        .info-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Tombol CTA 3D */
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #090d16;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -4px rgba(56, 189, 248, 0.65);
+            filter: brightness(1.06);
+        }
+
+        .cta-btn:active {
+            transform: translateY(0);
+        }
+
+        .cta-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+    </style>
 </head>
 <body>
-    <h1>BIODATA DIRI</h1>
-    <P>Nama         : hani darmata'syah zain</P>
-    <p>Umur         : 19 tahun</p>
-    <p>Tanggal lahir: 25 Februari 2007</p>
-    <p>Alamat       : kebun baru, kec.selong</p>
-    <p>Prodi        : Informatika, smtr 3</p>
-    <p>Status       : punya pacar</p>
-    <a href="https://youtu.be/2uJut6USftQ?si=DfGpKrXYSMvZsVBj">spesial for u</a>
-    <img src="hani.jpeg" alt="aca" width="104" height="145">
 
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="card-wrapper" id="tiltCard">
+        <div class="profile-card">
+            <div class="card-glare" id="cardGlare"></div>
+
+            <!-- Bar Atas -->
+            <div class="top-bar layer-pop">
+                <span class="campus-tag">Univ. Hamzanwadi</span>
+                <span class="status-pill">
+                    <span class="status-dot"></span>
+                    Taken
+                </span>
+            </div>
+
+            <!-- Foto & Nama -->
+            <div class="avatar-section">
+                <div class="avatar-frame layer-pop-high">
+                    <img src="hani.jpeg" alt="Hani Darmata'syah Zain">
+                </div>
+                <h1 class="name layer-pop">Hani Darmata'syah Zain</h1>
+                <p class="role layer-pop">Mahasiswa Informatika • Semester 3</p>
+            </div>
+
+            <!-- Info Ringkas (Clean Bento Grid) -->
+            <div class="info-grid layer-pop">
+                <div class="info-box">
+                    <div class="info-label">Usia</div>
+                    <div class="info-value">19 Tahun</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Domisili</div>
+                    <div class="info-value">Selong, Lombok</div>
+                </div>
+                <div class="info-box full">
+                    <div class="info-label">Institusi</div>
+                    <div class="info-value">Universitas Hamzanwadi</div>
+                </div>
+            </div>
+
+            <!-- Link YouTube yang tadinya kosong -->
+            <a href="https://youtu.be/2uJut6USftQ?si=DfGpKrXYSMvZsVBj" target="_blank" rel="noopener noreferrer" class="cta-btn layer-pop-high">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                Tonton Video Pilihan
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const card = document.getElementById('tiltCard');
+        const glare = document.getElementById('cardGlare');
+
+        // Efek 3D Tilt interaktif mengikuti pergerakan mouse
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            glare.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+            glare.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+        });
+
+        // Kembalikan posisi kartu dengan mulus saat kursor keluar
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+    </script>
 </body>
 </html>
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
